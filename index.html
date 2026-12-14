@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turbo Rush</title>
+<meta name="claude:search" content="Turbo Rush is a 3D endless highway racing game built with three.js. Steer a glossy sports car through traffic, grab coins and nitro, near-miss cars for boosts, and race through canyon, green valley and neon night zones. Touch steering wheel and pedals or keyboard controls, similar to Traffic Racer and Car Racing mobile games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.youtube.com/game_api/v1"></script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="fx"></div>
+<div id="hud">
+<div id="pause" class="glass">II</div>
+<div id="chips"><div class="chip glass"><i class="coin"></i><span id="coinN">0</span></div><div class="chip glass"><span id="distN">0.00</span><small style="font-size:.55em;opacity:.8">KM</small></div></div>
+<div id="hearts">♥♥♥</div>
+<div id="sp" class="glass"><div id="spd">0</div><small>KM/H</small></div>
+<div id="pop"></div>
+<div id="wheel"><svg id="wsvg" viewBox="0 0 100 100"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#484b55"/><stop offset="1" stop-color="#121318"/></linearGradient><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f7"/><stop offset="1" stop-color="#7d8495"/></linearGradient></defs>
+<path d="M11 43Q30 39 39 38L61 38Q70 39 89 43L88 55Q70 57 64 63L58 70L57 90L43 90L42 70L36 63Q30 57 12 55Z" fill="url(#wm)" stroke="#20222a" stroke-width="1.5"/>
+<circle cx="50" cy="50" r="42" fill="none" stroke="url(#wg)" stroke-width="12"/>
+<circle cx="50" cy="50" r="48" fill="none" stroke="#8b90a0" stroke-width="1"/><circle cx="50" cy="50" r="36" fill="none" stroke="#050507" stroke-width="1"/>
+<circle cx="50" cy="50" r="42" fill="none" stroke="#c9ccd6" stroke-width=".7" stroke-dasharray="2 2.4" opacity=".55"/>
+<path d="M13.6 29A42 42 0 0 1 25 16M75 16A42 42 0 0 1 86.4 29" fill="none" stroke="#202129" stroke-width="15" stroke-linecap="round"/>
+<path d="M36 40Q50 35 64 40Q67 52 59 62Q50 67 41 62Q33 52 36 40Z" fill="url(#wg)" stroke="#747a8a" stroke-width="1.2"/>
+<circle cx="50" cy="50" r="7" fill="none" stroke="url(#wm)" stroke-width="1.6"/>
+<circle cx="22" cy="48" r="2.6" fill="#22242c"/><circle cx="29" cy="48" r="2.6" fill="#22242c"/><circle cx="71" cy="48" r="2.6" fill="#22242c"/><circle cx="78" cy="48" r="2.6" fill="#22242c"/>
+<rect x="47.5" y="2" width="5" height="12" rx="1" fill="#ff3d5e"/></svg></div>
+<div id="pedals"><div id="brake" class="ped">BRAKE</div><div id="nit" class="ped"><div id="nitf"></div><span>NITRO</span></div></div>
+</div>
+<div id="menu" class="ov">
+<h1>TURBO<br>RUSH</h1>
+<div class="stat" id="mstat"></div>
+<div class="row" id="sws"></div>
+<button class="btn" id="play">PLAY</button>
+<div class="hint">Steer with the wheel, touch left/right of the screen, or ← → keys · Nitro: hold the blue pedal or Space · Brake: S / ↓</div>
+</div>
+<div id="over" class="ov">
+<h1 style="font-size:calc(var(--u)*9)" id="ot">WRECKED!</h1>
+<div class="big" id="osc">0</div>
+<div class="stat" id="ost"></div>
+<div class="stat" id="onb" style="color:#6bf0c8"></div>
+<div class="row"><button class="btn" id="retry">RETRY</button><button class="btn b2" id="tomenu">MENU</button></div>
+</div>
+<div id="pausem" class="ov"><h1 style="font-size:calc(var(--u)*10)">PAUSED</h1><button class="btn" id="resume">RESUME</button></div>
+<script src="js/three.min.js"></script>
+<script src="js/game.js"></script></body></html>
